@@ -1,8 +1,18 @@
-<!DOCTYPE html>
-<html>
-<head><title>Create Course</title></head>
-<body>
-<h1>Create Course</h1>
-@include('course._form', ['action' => '/courses', 'method' => 'POST', 'course' => null, 'button' => 'Create Course'])
-</body>
-</html>
+@extends('layouts.app')
+
+@section('title', 'Create Course')
+
+@section('content')
+    <h1>Create Course</h1>
+
+    @include('partials.errors')
+
+    <form action="{{ route('courses.store') }}" method="POST">
+        @csrf
+        @include('course._form', ['course' => null])
+        <button type="submit">Create Course</button>
+    </form>
+
+    <br>
+    <a href="{{ route('courses.index') }}">Back to Courses</a>
+@endsection
