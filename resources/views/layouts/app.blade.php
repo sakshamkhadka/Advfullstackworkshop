@@ -4,10 +4,7 @@
     <title>@yield('title', 'Training Institute')</title>
 </head>
 <body>
-    <nav>
-        <a href="{{ route('students.index') }}">Students</a> |
-        <a href="{{ route('courses.index') }}">Courses</a>
-    </nav>
+    <x-navbar />
     <hr>
 
     @if(session('success'))
